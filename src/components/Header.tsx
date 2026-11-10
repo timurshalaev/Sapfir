@@ -8,6 +8,7 @@ const links = [
   { to: '/requirements', label: 'Макеты' },
   { to: '/status', label: 'Статус' },
   { to: '/portfolio', label: 'Работы' },
+  { to: '/reviews', label: 'Отзывы' },
 ]
 
 export default function Header() {

@@ -173,7 +173,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Отзывы */}
+{/* Отзывы */}
 <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
   <div className="text-center mb-12">
     <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-3">
@@ -184,7 +184,7 @@ export default function Home() {
     </p>
   </div>
 
-  <div className="grid md:grid-cols-3 gap-6">
+  <div className="grid md:grid-cols-2 gap-6 mb-10">
     {[
       {
         text: 'Печатали футболки на корпоратив. Сделали быстро, печать ровная, цвета совпали с макетом.',
@@ -195,11 +195,6 @@ export default function Home() {
         text: 'Заказывали кружки и пакеты для магазина. Удобно, что можно отследить статус заказа на сайте.',
         name: 'Марина',
         role: 'Магазин',
-      },
-      {
-        text: 'Нужен был небольшой тираж худи. Помогли с макетом и уложились в срок.',
-        name: 'Игорь',
-        role: 'Компания',
       },
     ].map((r, i) => (
       <div
@@ -214,7 +209,17 @@ export default function Home() {
       </div>
     ))}
   </div>
+
+  <div className="text-center">
+    <Link
+      to="/reviews"
+      className="inline-flex items-center justify-center border border-slate-200 hover:border-violet-300 text-slate-700 hover:text-violet-700 font-medium px-6 py-3 rounded-full transition"
+    >
+      Больше отзывов →
+    </Link>
+  </div>
 </section>
+
 
       {/* FAQ */}
 <section className="border-t border-slate-100 bg-slate-50">
