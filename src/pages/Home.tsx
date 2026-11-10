@@ -172,9 +172,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
-    </div>
-
-    {/* FAQ */}
+      {/* FAQ */}
 <section className="border-t border-slate-100 bg-slate-50">
   <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20">
     <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-3 text-center">
@@ -227,5 +225,6 @@ export default function Home() {
     </div>
   </div>
 </section>
+    </div>
   )
 }
