@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { services } from '../data/services'
 import ServiceCard from '../components/ServiceCard'
 
+
 export default function Home() {
   return (
     <div className="bg-white">
