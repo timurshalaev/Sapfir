@@ -172,6 +172,50 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Отзывы */}
+<section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-3">
+      Нам доверяют
+    </h2>
+    <p className="text-slate-500">
+      Отзывы клиентов из Тирасполя и ПМР
+    </p>
+  </div>
+
+  <div className="grid md:grid-cols-3 gap-6">
+    {[
+      {
+        text: 'Печатали футболки на корпоратив. Сделали быстро, печать ровная, цвета совпали с макетом.',
+        name: 'Алексей',
+        role: 'Мероприятие, Тирасполь',
+      },
+      {
+        text: 'Заказывали кружки и пакеты для магазина. Удобно, что можно отследить статус заказа на сайте.',
+        name: 'Марина',
+        role: 'Магазин',
+      },
+      {
+        text: 'Нужен был небольшой тираж худи. Помогли с макетом и уложились в срок.',
+        name: 'Игорь',
+        role: 'Компания',
+      },
+    ].map((r, i) => (
+      <div
+        key={i}
+        className="bg-white border border-slate-200 rounded-2xl p-6"
+      >
+        <p className="text-slate-600 text-sm leading-relaxed mb-5">
+          «{r.text}»
+        </p>
+        <div className="font-semibold text-slate-900 text-sm">{r.name}</div>
+        <div className="text-xs text-slate-500 mt-0.5">{r.role}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
       {/* FAQ */}
 <section className="border-t border-slate-100 bg-slate-50">
   <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20">

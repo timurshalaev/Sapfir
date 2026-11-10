@@ -9,6 +9,7 @@ import Order from './pages/Order'
 import Status from './pages/Status'
 import MyOrders from './pages/MyOrders'
 import Admin from './pages/Admin'
+import Portfolio from './pages/Portfolio'
 export default function App() {
   return (
     <BrowserRouter>
@@ -23,9 +24,10 @@ export default function App() {
             <Route path="/order" element={<Order />} />
             <Route path="/status" element={<Status />} />
             <Route path="/login" element={<Login />} />
-<Route path="/register" element={<Register />} />
-<Route path="/my-orders" element={<MyOrders />} />
-<Route path="/admin" element={<Admin />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/my-orders" element={<MyOrders />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/portfolio" element={<Portfolio />} />
           </Routes>
         </main>
         <Footer />
