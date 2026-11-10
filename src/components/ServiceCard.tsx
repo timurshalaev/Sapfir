@@ -26,7 +26,7 @@ export default function ServiceCard({ service }: Props) {
           {service.description}
         </p>
         <div className="text-sm font-semibold text-violet-600">
-          от {service.priceFrom} лей
+          от {service.priceFrom} руб. ПМР
         </div>
       </div>
     </Link>

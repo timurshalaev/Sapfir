@@ -121,7 +121,7 @@ export default function MyOrders() {
                   )}
                   {order.total_price && (
                     <div className="font-medium mt-1">
-                      {order.total_price.toLocaleString('ru-RU')} лей
+                      {order.total_price.toLocaleString('ru-RU')} руб ПМР
                     </div>
                   )}
                 </div>

@@ -40,7 +40,7 @@ export default function Footer() {
 
         <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between gap-4 text-xs">
           <p>© {new Date().getFullYear()} Sapfir print studio. Все права защищены.</p>
-          <p>Цены указаны в приднестровских рублях</p>
+         <p>Цены указаны в рублях ПМР</p>
         </div>
       </div>
     </footer>

@@ -116,9 +116,9 @@ export default function CalculatorPage() {
           {/* Результат */}
           <div className="bg-violet-600 rounded-2xl p-6 text-white">
             <div className="text-violet-200 text-sm mb-1">Цена за 1 шт.</div>
-            <div className="text-3xl font-bold mb-2">{unitPrice} лей</div>
+            <div className="text-3xl font-bold mb-2">{unitPrice} руб. ПМР
             <div className="text-violet-100 font-medium text-lg">
-              Итого: {total.toLocaleString('ru-RU')} лей
+              Итого: {total.toLocaleString('ru-RU')} руб. ПМР
             </div>
           </div>
 

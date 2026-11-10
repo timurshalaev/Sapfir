@@ -120,7 +120,7 @@ export default function Order() {
               {state.product} × {state.qty} шт.
             </div>
             <div className="font-bold text-slate-900 mt-1 text-lg">
-              ≈ {state.total?.toLocaleString('ru-RU')} лей
+              ≈ {state.total?.toLocaleString('ru-RU')} руб. ПМР
             </div>
           </div>
         )}

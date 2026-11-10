@@ -173,5 +173,59 @@ export default function Home() {
         </div>
       </section>
     </div>
+
+    {/* FAQ */}
+<section className="border-t border-slate-100 bg-slate-50">
+  <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20">
+    <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-3 text-center">
+      Частые вопросы
+    </h2>
+    <p className="text-slate-500 text-center mb-12">
+      Ответы на то, что чаще всего спрашивают клиенты
+    </p>
+
+    <div className="space-y-3">
+      {[
+        {
+          q: 'Какой минимальный тираж?',
+          a: 'Обычно от 10–20 штук в зависимости от изделия. Точный минимум скажем при расчёте заявки.',
+        },
+        {
+          q: 'Сколько времени занимает печать?',
+          a: 'В среднем 3–7 рабочих дней после согласования макета. Срочные заказы обсуждаются отдельно.',
+        },
+        {
+          q: 'Можно ли печатать на своём текстиле?',
+          a: 'Да, можно. Привозите изделия — мы нанесём печать. Важно, чтобы ткань подходила для шелкографии.',
+        },
+        {
+          q: 'Как происходит оплата?',
+          a: 'Обычно предоплата или оплата при получении — по договорённости. Работаем с наличными и переводом.',
+        },
+        {
+          q: 'Есть ли доставка по ПМР?',
+          a: 'Да, доставляем по Тирасполю и другим городам ПМР. Условия и стоимость уточняем при заказе.',
+        },
+        {
+          q: 'В каком формате нужен макет?',
+          a: 'Лучше всего вектор: AI, PDF, EPS. Также принимаем PNG с прозрачным фоном. Подробности — в разделе «Макеты».',
+        },
+      ].map((item, i) => (
+        <details
+          key={i}
+          className="group bg-white border border-slate-200 rounded-2xl overflow-hidden"
+        >
+          <summary className="flex items-center justify-between cursor-pointer px-5 py-4 font-medium text-slate-900 list-none">
+            {item.q}
+            <span className="text-violet-600 text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+            {item.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
   )
 }
