@@ -11,6 +11,8 @@ import MyOrders from './pages/MyOrders'
 import Admin from './pages/Admin'
 import Portfolio from './pages/Portfolio'
 import Reviews from './pages/Reviews'
+import Login from './pages/Login'
+import Register from './pages/Register'
 export default function App() {
   return (
     <BrowserRouter>
@@ -38,5 +40,3 @@ export default function App() {
   
 )
 }
-import Login from './pages/Login'
-import Register from './pages/Register'
