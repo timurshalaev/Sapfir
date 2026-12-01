@@ -63,7 +63,7 @@ export default function Status() {
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="SP-XXXXXX"
-            className="flex-1 border border-slate-200 rounded-2xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-violet-500"
+           className="flex-1 border border-slate-200 rounded-2xl px-4 py-3.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
             onKeyDown={(e) => e.key === 'Enter' && checkStatus()}
           />
           <button
@@ -76,9 +76,9 @@ export default function Status() {
         </div>
 
         {error && (
-          <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-xl mb-6">
-            {error}
-          </div>
+         <div className="bg-red-100 border border-red-300 text-red-700 text-sm px-4 py-3 rounded-xl mb-6">
+         {error}
+        </div>
         )}
 
         {order && (
