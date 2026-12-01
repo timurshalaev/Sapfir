@@ -3,14 +3,20 @@ import { useLocation, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { getCurrentUser } from '../lib/auth'
 
+interface User {
+  id: string
+}
+
+interface OrderState {
+  product?: string
+  qty?: number
+  total?: number
+  unitPrice?: number
+}
+
 export default function Order() {
   const location = useLocation()
-  const state = location.state as {
-    product?: string
-    qty?: number
-    total?: number
-    unitPrice?: number
-  } | null
+  const state = location.state as OrderState | null
 
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -18,7 +24,8 @@ export default function Order() {
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [orderId, setOrderId] = useState('')
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<User | null>(null)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     getCurrentUser().then(setUser)
@@ -26,8 +33,10 @@ export default function Order() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError('')
+
     if (!name.trim() || !phone.trim()) {
-      alert('Укажите имя и телефон')
+      setError('Укажите имя и телефон')
       return
     }
 
@@ -51,7 +60,7 @@ export default function Order() {
     setLoading(false)
 
     if (error) {
-      alert('Ошибка при отправке заявки: ' + error.message)
+      setError(error.message)
       return
     }
 
@@ -160,6 +169,13 @@ export default function Order() {
               placeholder="Цвета, сроки, особенности макета..."
             />
           </div>
+
+          {/* Вот здесь показывается ошибка */}
+          {error && (
+            <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-xl">
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
