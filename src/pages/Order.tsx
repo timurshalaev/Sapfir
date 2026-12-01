@@ -134,7 +134,7 @@ export default function Order() {
           </div>
         )}
 
-        <form onSubmit={submit} className="space-y-5">
+        <form onSubmit={submit} className="space-y-5" noValidate>
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-2">Ваше имя *</label>
             <input
@@ -170,11 +170,10 @@ export default function Order() {
             />
           </div>
 
-          {/* Вот здесь показывается ошибка */}
-          {error && (
-            <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-xl">
-              {error}
-            </div>
+         {error && (
+        <div className="bg-red-100 border border-red-300 text-red-700 text-sm px-4 py-3 rounded-xl">
+       {error}
+        </div>
           )}
 
           <button
