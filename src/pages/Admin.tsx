@@ -2,22 +2,37 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { getCurrentUser } from '../lib/auth'
+  interface User {
+    id: string
+  }
 
-const statusLabels: Record<string, string> = {
-  received: 'Заявка получена',
-  design: 'Макет согласован',
-  printing: 'В печати',
-  ready: 'Готово к выдаче',
-  done: 'Выдано',
-}
+  interface Order {
+    id: string
+    order_number: string
+    customer_name: string
+    customer_phone: string
+    product?: string
+    quantity?: number
+    total_price?: number
+    comment?: string
+    status: string
+    created_at: string
+  }
+  const statusLabels: Record<string, string> = {
+    received: 'Заявка получена',
+    design: 'Макет согласован',
+    printing: 'В печати',
+    ready: 'Готово к выдаче',
+    done: 'Выдано',
+  }
 
 const statuses = ['received', 'design', 'printing', 'ready', 'done']
 
 export default function Admin() {
-  const [orders, setOrders] = useState<any[]>([])
+  const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
     async function load() {
