@@ -141,7 +141,7 @@ export default function Order() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-             className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500"
+             className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
               placeholder="Иван Иванов"
               required
             />
@@ -153,7 +153,7 @@ export default function Order() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
               placeholder="+373 XXX XX XXX"
               required
             />
@@ -165,7 +165,7 @@ export default function Order() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={4}
-              className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500"
               placeholder="Цвета, сроки, особенности макета..."
             />
           </div>
