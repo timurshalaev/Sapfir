@@ -33,7 +33,7 @@ export default function Admin() {
   const [loading, setLoading] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
   const [user, setUser] = useState<User | null>(null)
-
+  const [error, setError] = useState('')
   useEffect(() => {
     async function load() {
       const currentUser = await getCurrentUser()
@@ -74,15 +74,16 @@ export default function Admin() {
   }, [])
 
   const updateStatus = async (orderId: string, newStatus: string) => {
+    setError('')
     const { error } = await supabase
       .from('orders')
       .update({ status: newStatus, updated_at: new Date().toISOString() })
       .eq('id', orderId)
 
-    if (error) {
-      alert('Ошибка: ' + error.message)
-      return
-    }
+     if (error) {
+       setError(error.message)
+        return
+        }
 
     setOrders((prev) =>
       prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
@@ -136,6 +137,12 @@ export default function Admin() {
             Всего заказов: <span className="font-semibold text-slate-800">{orders.length}</span>
           </div>
         </div>
+
+        {error && (
+          <div className="bg-red-100 border border-red-300 text-red-700 text-sm px-4 py-3 rounded-xl mb-6">
+            {error}
+          </div>
+        )}
 
         {orders.length === 0 ? (
           <div className="text-center py-16 border border-dashed border-slate-200 rounded-3xl text-slate-500">
